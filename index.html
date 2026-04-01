@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Feedback Form</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Google Fonts: Sora (display) + DM Sans (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text">EduPulse</span>
+      </div>
+      <nav>
+        <a href="index.html" class="nav-link active">Submit Feedback</a>
+        <a href="view_feedback.php" class="nav-link">View Feedbacks</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO STRIP ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Share Your <span class="accent">Feedback</span></h1>
+      <p>Help us improve teaching quality by rating your experience honestly.</p>
+    </div>
+    <div class="hero-decoration">
+      <div class="deco-circle c1"></div>
+      <div class="deco-circle c2"></div>
+    </div>
+  </section>
+
+  <!-- ===== FORM CARD ===== -->
+  <main class="main-wrap">
+    <div class="form-card">
+
+      <!-- Success / Error banners (hidden by default) -->
+      <div id="successMsg" class="banner banner-success" style="display:none;">
+        ✅ Feedback submitted successfully! Thank you.
+      </div>
+      <div id="errorMsg" class="banner banner-error" style="display:none;">
+        ⚠️ Something went wrong. Please try again.
+      </div>
+
+      <form id="feedbackForm" action="php/submit_feedback.php" method="POST" novalidate>
+
+        <!-- ── Section 1: Basic Info ── -->
+        <fieldset class="form-section">
+          <legend class="section-title">
+            <span class="step-badge">1</span> Basic Information
+          </legend>
+
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="student_name">Student Name <span class="req">*</span></label>
+              <input type="text" id="student_name" name="student_name"
+                     placeholder="e.g. Riya Sharma" maxlength="100"/>
+              <span class="error-msg" id="err_student_name"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="teacher_name">Teacher Name <span class="req">*</span></label>
+              <input type="text" id="teacher_name" name="teacher_name"
+                     placeholder="e.g. Mr. Ramesh Gupta" maxlength="100"/>
+              <span class="error-msg" id="err_teacher_name"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject <span class="req">*</span></label>
+            <select id="subject" name="subject">
+              <option value="">— Select a subject —</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Biology">Biology</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="English">English</option>
+              <option value="History">History</option>
+              <option value="Geography">Geography</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="error-msg" id="err_subject"></span>
+          </div>
+        </fieldset>
+
+        <!-- ── Section 2: Ratings ── -->
+        <fieldset class="form-section">
+          <legend class="section-title">
+            <span class="step-badge">2</span> Rate Your Experience
+          </legend>
+          <p class="section-hint">Click the stars to rate each parameter (1 = Poor, 5 = Excellent)</p>
+
+          <!-- Each rating row uses star-rating widget -->
+          <div class="rating-grid">
+
+            <div class="rating-item">
+              <div class="rating-label">Teaching Quality</div>
+              <div class="star-group" data-field="teaching_quality">
+                <span class="star" data-val="1">★</span>
+                <span class="star" data-val="2">★</span>
+                <span class="star" data-val="3">★</span>
+                <span class="star" data-val="4">★</span>
+                <span class="star" data-val="5">★</span>
+              </div>
+              <input type="hidden" name="teaching_quality" id="teaching_quality" value="0"/>
+              <span class="error-msg" id="err_teaching_quality"></span>
+            </div>
+
+            <div class="rating-item">
+              <div class="rating-label">Communication Skills</div>
+              <div class="star-group" data-field="communication">
+                <span class="star" data-val="1">★</span>
+                <span class="star" data-val="2">★</span>
+                <span class="star" data-val="3">★</span>
+                <span class="star" data-val="4">★</span>
+                <span class="star" data-val="5">★</span>
+              </div>
+              <input type="hidden" name="communication" id="communication" value="0"/>
+              <span class="error-msg" id="err_communication"></span>
+            </div>
+
+            <div class="rating-item">
+              <div class="rating-label">Punctuality</div>
+              <div class="star-group" data-field="punctuality">
+                <span class="star" data-val="1">★</span>
+                <span class="star" data-val="2">★</span>
+                <span class="star" data-val="3">★</span>
+                <span class="star" data-val="4">★</span>
+                <span class="star" data-val="5">★</span>
+              </div>
+              <input type="hidden" name="punctuality" id="punctuality" value="0"/>
+              <span class="error-msg" id="err_punctuality"></span>
+            </div>
+
+            <div class="rating-item">
+              <div class="rating-label">Knowledge & Expertise</div>
+              <div class="star-group" data-field="knowledge">
+                <span class="star" data-val="1">★</span>
+                <span class="star" data-val="2">★</span>
+                <span class="star" data-val="3">★</span>
+                <span class="star" data-val="4">★</span>
+                <span class="star" data-val="5">★</span>
+              </div>
+              <input type="hidden" name="knowledge" id="knowledge" value="0"/>
+              <span class="error-msg" id="err_knowledge"></span>
+            </div>
+
+            <div class="rating-item">
+              <div class="rating-label">Student Engagement</div>
+              <div class="star-group" data-field="engagement">
+                <span class="star" data-val="1">★</span>
+                <span class="star" data-val="2">★</span>
+                <span class="star" data-val="3">★</span>
+                <span class="star" data-val="4">★</span>
+                <span class="star" data-val="5">★</span>
+              </div>
+              <input type="hidden" name="engagement" id="engagement" value="0"/>
+              <span class="error-msg" id="err_engagement"></span>
+            </div>
+
+          </div><!-- /rating-grid -->
+        </fieldset>
+
+        <!-- ── Section 3: Comments ── -->
+        <fieldset class="form-section">
+          <legend class="section-title">
+            <span class="step-badge">3</span> Additional Comments
+          </legend>
+
+          <div class="form-group">
+            <label for="comments">Your Comments <span class="req">*</span></label>
+            <textarea id="comments" name="comments" rows="5"
+                      placeholder="Share your thoughts, suggestions, or concerns..."></textarea>
+            <div class="char-counter"><span id="charCount">0</span> / 500 characters</div>
+            <span class="error-msg" id="err_comments"></span>
+          </div>
+        </fieldset>
+
+        <!-- ── Submit ── -->
+        <div class="form-footer">
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span class="btn-text">Submit Feedback</span>
+            <span class="btn-icon">→</span>
+          </button>
+          <button type="reset" class="btn-reset" id="resetBtn">Clear Form</button>
+        </div>
+
+      </form>
+    </div><!-- /form-card -->
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>EduPulse Feedback System &copy; 2024 &nbsp;|&nbsp; Built for learning purposes</p>
+  </footer>
+
+  <script src="js/validation.js"></script>
+</body>
+</html>
